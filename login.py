@@ -1,5 +1,4 @@
 import streamlit as st
-import mysql.connector
 import menu
 
 st.set_page_config(
@@ -74,13 +73,7 @@ if not st.session_state["login"]:
                 db = None
                 cursor = None
                 try:
-                    db = mysql.connector.connect(
-                        host="localhost",
-                        port=3306,
-                        user="root",
-                        password="",
-                        database="data_mahasiswa"
-                    )
+                    db = koneksi()
                     cursor = db.cursor()
                     cursor.execute(
                         "SELECT 1 FROM users WHERE username = %s AND password = %s LIMIT 1",
@@ -122,13 +115,8 @@ if not st.session_state["login"]:
                 db = None
                 cursor = None
                 try:
-                    db = mysql.connector.connect(
-                        host="localhost",
-                        port=3306,
-                        user="root",
-                        password="",
-                        database="data_mahasiswa"
-                    )
+                    db = koneksi()
+
 
                     cursor = db.cursor()
                     username_bersih = username.strip()
