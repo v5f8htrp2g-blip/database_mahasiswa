@@ -1,4 +1,5 @@
 import streamlit as st
+from database import koneksi
 import pandas as pd
 
 
@@ -73,7 +74,6 @@ def tampilkan_data_mahasiswa(judul, keterangan, hanya_data_baru=False):
     cursor = None
     try:
         db = koneksi()
-
         cursor = db.cursor(dictionary=True)
         query = (
             "SELECT NIM AS nim, nama, `Progrm Studi` AS prodi, "
@@ -114,7 +114,6 @@ def ubah_data_mahasiswa():
     cursor = None
     try:
         db = koneksi()
-
         cursor = db.cursor(dictionary=True)
         cursor.execute(
             "SELECT NIM AS nim, nama, `Progrm Studi` AS prodi, "
@@ -168,7 +167,6 @@ def ubah_data_mahasiswa():
     cursor = None
     try:
         db = koneksi()
-
         cursor = db.cursor()
         cursor.execute(
             "UPDATE `data mahasiswa` "
@@ -232,7 +230,6 @@ def tampilkan_menu():
         cursor = None
         try:
             db = koneksi()
-
             cursor = db.cursor()
             cursor.execute("SELECT COUNT(*) FROM `data mahasiswa`")
             jumlah_mahasiswa = cursor.fetchone()[0]
