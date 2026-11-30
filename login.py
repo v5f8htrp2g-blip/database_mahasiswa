@@ -1,4 +1,5 @@
 import streamlit as st
+import mysql.connector
 from database import koneksi
 import menu
 
@@ -117,6 +118,7 @@ if not st.session_state["login"]:
                 cursor = None
                 try:
                     db = koneksi()
+
                     cursor = db.cursor()
                     username_bersih = username.strip()
                     cursor.execute(
@@ -137,6 +139,7 @@ if not st.session_state["login"]:
                         )
                         db.commit()
                         st.success("Register Berhasil!")
+                except mysql.connector.Error as error:
                     st.error(f"Register gagal: {error}")
                 finally:
                     if cursor is not None:
