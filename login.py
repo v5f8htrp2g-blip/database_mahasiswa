@@ -1,4 +1,5 @@
 import streamlit as st
+from database import koneksi
 import menu
 
 st.set_page_config(
@@ -116,8 +117,6 @@ if not st.session_state["login"]:
                 cursor = None
                 try:
                     db = koneksi()
-
-
                     cursor = db.cursor()
                     username_bersih = username.strip()
                     cursor.execute(
