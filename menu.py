@@ -1,5 +1,4 @@
 import streamlit as st
-import mysql.connector
 import pandas as pd
 
 
@@ -73,13 +72,8 @@ def tampilkan_data_mahasiswa(judul, keterangan, hanya_data_baru=False):
     db = None
     cursor = None
     try:
-        db = mysql.connector.connect(
-            host="localhost",
-            port=3306,
-            user="root",
-            password="",
-            database="data_mahasiswa"
-        )
+        db = koneksi()
+
         cursor = db.cursor(dictionary=True)
         query = (
             "SELECT NIM AS nim, nama, `Progrm Studi` AS prodi, "
@@ -119,13 +113,8 @@ def ubah_data_mahasiswa():
     db = None
     cursor = None
     try:
-        db = mysql.connector.connect(
-            host="localhost",
-            port=3306,
-            user="root",
-            password="",
-            database="data_mahasiswa"
-        )
+        db = koneksi()
+
         cursor = db.cursor(dictionary=True)
         cursor.execute(
             "SELECT NIM AS nim, nama, `Progrm Studi` AS prodi, "
@@ -178,13 +167,8 @@ def ubah_data_mahasiswa():
     db = None
     cursor = None
     try:
-        db = mysql.connector.connect(
-            host="localhost",
-            port=3306,
-            user="root",
-            password="",
-            database="data_mahasiswa"
-        )
+        db = koneksi()
+
         cursor = db.cursor()
         cursor.execute(
             "UPDATE `data mahasiswa` "
@@ -247,13 +231,8 @@ def tampilkan_menu():
         db = None
         cursor = None
         try:
-            db = mysql.connector.connect(
-                host="localhost",
-                port=3306,
-                user="root",
-                password="",
-                database="data_mahasiswa"
-            )
+            db = koneksi()
+
             cursor = db.cursor()
             cursor.execute("SELECT COUNT(*) FROM `data mahasiswa`")
             jumlah_mahasiswa = cursor.fetchone()[0]
@@ -314,13 +293,8 @@ def tampilkan_menu():
                 db = None
                 cursor = None
                 try:
-                    db = mysql.connector.connect(
-                        host="localhost",
-                        port=3306,
-                        user="root",
-                        password="",
-                        database="data_mahasiswa"
-                    )
+                    db = koneksi()
+
                     cursor = db.cursor()
                     cursor.execute(
                         "INSERT INTO `data mahasiswa` "
