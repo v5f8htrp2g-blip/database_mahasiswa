@@ -1,6 +1,7 @@
 import streamlit as st
-from database import koneksi
+import mysql.connector
 import pandas as pd
+from database import koneksi
 
 
 def terapkan_tampilan():
@@ -291,7 +292,6 @@ def tampilkan_menu():
                 cursor = None
                 try:
                     db = koneksi()
-
                     cursor = db.cursor()
                     cursor.execute(
                         "INSERT INTO `data mahasiswa` "
@@ -319,7 +319,7 @@ def tampilkan_menu():
         st.session_state["authenticated"] = False
         st.session_state["username"] = ""
         st.session_state["nim_mahasiswa_baru"] = []
-        st.switch_page("login.py")
+        st.rerun()
 
 
 if __name__ == "__main__":
@@ -328,6 +328,6 @@ if __name__ == "__main__":
         page_icon="🎓",
         layout="wide"
     )
-    if not st.session_state.get("authenticated"):
+    if not st.session_state.get("login"):
         st.switch_page("login.py")
     tampilkan_menu()
