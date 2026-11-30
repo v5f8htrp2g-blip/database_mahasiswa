@@ -2,8 +2,8 @@ import streamlit as st
 import mysql.connector
 import certifi
 
-def koneksi():
 
+def koneksi():
     config = st.secrets["tidb"]
 
     db = mysql.connector.connect(
@@ -13,8 +13,7 @@ def koneksi():
         password=config["password"],
         database=config["database"],
         ssl_ca=certifi.where(),
-        ssl_verify_cert=True,
-        ssl_verify_identity=True
+        use_pure=True
     )
 
     return db
