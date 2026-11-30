@@ -138,7 +138,6 @@ if not st.session_state["login"]:
                         )
                         db.commit()
                         st.success("Register Berhasil!")
-                except mysql.connector.Error as error:
                     st.error(f"Register gagal: {error}")
                 finally:
                     if cursor is not None:
